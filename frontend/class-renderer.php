@@ -224,7 +224,7 @@ class MatchLift_Renderer {
 	private function wrap( $output, $form_id, $multiplier, $currency, array $extra ) {
 		$data = '';
 		foreach ( $extra as $key => $value ) {
-			$key   = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) $key ) );
+			$key = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) $key ) );
 			if ( '' === $key ) {
 				continue;
 			}

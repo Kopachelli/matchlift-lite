@@ -13,11 +13,11 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$settings   = get_option( 'matchlift_settings', array() );
-$opt_in_cfg = defined( 'MATCHLIFT_REMOVE_DATA_ON_UNINSTALL' ) && MATCHLIFT_REMOVE_DATA_ON_UNINSTALL;
-$opt_in_db  = is_array( $settings ) && ! empty( $settings['remove_data'] );
+$matchlift_settings   = get_option( 'matchlift_settings', array() );
+$matchlift_opt_in_cfg = defined( 'MATCHLIFT_REMOVE_DATA_ON_UNINSTALL' ) && MATCHLIFT_REMOVE_DATA_ON_UNINSTALL;
+$matchlift_opt_in_db  = is_array( $matchlift_settings ) && ! empty( $matchlift_settings['remove_data'] );
 
-if ( ! $opt_in_cfg && ! $opt_in_db ) {
+if ( ! $matchlift_opt_in_cfg && ! $matchlift_opt_in_db ) {
 	return;
 }
 

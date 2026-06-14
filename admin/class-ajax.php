@@ -75,7 +75,7 @@ class MatchLift_Ajax {
 		$ids    = isset( $_POST['campaign_ids'] ) && is_array( $_POST['campaign_ids'] )
 			? array_map( 'absint', wp_unslash( $_POST['campaign_ids'] ) )
 			: array();
-		$ids = array_filter( $ids );
+		$ids    = array_filter( $ids );
 
 		if ( empty( $ids ) ) {
 			matchlift_send_json_response( false, __( 'No campaigns selected.', 'matchlift' ) );

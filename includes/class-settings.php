@@ -73,10 +73,10 @@ class MatchLift_Settings {
 		update_option( 'matchlift_settings_user_touched', 1 );
 
 		$stored = get_option( self::OPTION );
-		$ok     = is_array( $stored ) && $stored == $merged; // phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison
+		$ok     = is_array( $stored ) && $stored === $merged;
 
 		if ( $ok ) {
-			/** @see PRODUCT-ARCHITECTURE.md §4.3 */
+			// See PRODUCT-ARCHITECTURE.md (extension API contract).
 			do_action( 'matchlift/settings/saved', 'global', $merged );
 		}
 

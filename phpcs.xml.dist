@@ -36,4 +36,16 @@
 			</property>
 		</properties>
 	</rule>
+
+	<!-- Project conventions (intentional, documented): -->
+	<!-- concise class file names (class-renderer.php, not class-matchlift-renderer.php) -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName"><severity>0</severity></rule>
+	<!-- namespaced hook API "matchlift/..." is the frozen public extension contract -->
+	<rule ref="WordPress.NamingConventions.ValidHookName"><severity>0</severity></rule>
+	<!-- we read third-party GiveWP/EDD object properties whose casing we don't control -->
+	<rule ref="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase"><severity>0</severity></rule>
+	<!-- Templates legitimately use local loop vars ($form, $slug…); don't force prefixes there. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>admin/templates/*</exclude-pattern>
+	</rule>
 </ruleset>

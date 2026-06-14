@@ -25,6 +25,8 @@ final class MatchLift_Plugin {
 	private static $instance = null;
 
 	/**
+	 * Get the singleton instance.
+	 *
 	 * @return MatchLift_Plugin
 	 */
 	public static function instance() {

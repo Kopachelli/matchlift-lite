@@ -115,6 +115,8 @@ function matchlift_resolve_scope_attributes( $form_id, array $context = array() 
  */
 function matchlift_is_pro() {
 	/**
+	 * Filter whether a Pro tier is present.
+	 *
 	 * @since 1.0.0
 	 * @param bool $is_pro Defaults to MATCHLIFT_PRO_VERSION presence.
 	 */

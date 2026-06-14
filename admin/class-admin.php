@@ -139,9 +139,9 @@ class MatchLift_Admin {
 			return;
 		}
 
-		$settings  = matchlift_get_settings();
-		$tabs      = $this->tabs();
-		$active     = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'campaigns'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$settings = matchlift_get_settings();
+		$tabs     = $this->tabs();
+		$active   = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'campaigns'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( ! isset( $tabs[ $active ] ) ) {
 			$active = 'campaigns';
 		}

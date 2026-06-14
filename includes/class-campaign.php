@@ -73,11 +73,11 @@ class MatchLift_Campaign {
 
 		if ( ! $ok ) {
 			$current = get_post_meta( $form_id, self::META_KEY, true );
-			$ok      = is_array( $current ) && $current == $settings; // phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison
+			$ok      = is_array( $current ) && $current === $settings;
 		}
 
 		if ( $ok ) {
-			/** @see PRODUCT-ARCHITECTURE.md §4.3 */
+			// See PRODUCT-ARCHITECTURE.md (extension API contract).
 			do_action( 'matchlift/campaign/saved', $form_id, $settings );
 		}
 
