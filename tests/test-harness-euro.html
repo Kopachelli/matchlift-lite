@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>DDDP Frontend Test Harness — Euro separators</title>
+<style>
+    body { font-family: sans-serif; margin: 24px; max-width: 760px; }
+    #dddp-test-results { background: #111; color: #0f0; padding: 12px; white-space: pre-wrap; }
+</style>
+<script>
+    // Euro-style GiveWP configuration: "." thousands, "," decimal
+    window.MatchLiftConfig = {
+        debugMode: true,
+        pluginEnabled: true,
+        thousandsSep: '.',
+        decimalSep: ','
+    };
+</script>
+</head>
+<body>
+
+<h1>DDDP Euro-Separator Harness</h1>
+<p>Output must follow the SITE separators regardless of the browser locale,
+and the currency symbol must keep its original position (suffix here).</p>
+
+<div class="matchlift-scope" style="display:contents" data-ml-multiplier="2" data-ml-currency="€" data-ml-form-id="555">
+    <div class="give-wrap">
+        <div class="give-grid">
+            <!-- Suffix symbol with space, Euro separators -->
+            <div class="give-grid__item"><span class="give-donor-details__total" id="eu-1">1.500,00 €</span></div>
+            <!-- Prefix symbol, no decimals -->
+            <div class="give-grid__item"><span class="give-donor-details__total" id="eu-2">€250.000</span></div>
+        </div>
+    </div>
+    <div class="give-goal-progress">
+        <span class="income" id="eu-income">10.500,50 €</span> of
+        <span class="goal-text" id="eu-goal">1.000.000 €</span>
+    </div>
+</div>
+
+<h2>Results</h2>
+<pre id="dddp-test-results">running…</pre>
+
+<script src="../frontend/matchlift-frontend.js"></script>
+
+<script>
+    window.addEventListener('load', function() {
+        setTimeout(runChecks, 400);
+    });
+
+    function runChecks() {
+        const checks = [];
+        function expect(label, actual, expected) {
+            const pass = actual === expected;
+            checks.push((pass ? 'PASS' : 'FAIL') + '  ' + label +
+                '  | expected: ' + expected + '  got: ' + actual);
+        }
+
+        expect('E1 suffix symbol kept, euro separators kept',
+            document.getElementById('eu-1').textContent, '3.000,00 €');
+        expect('E2 prefix symbol kept, no decimals added',
+            document.getElementById('eu-2').textContent, '€500.000');
+        expect('E3 goal income doubled with decimals',
+            document.getElementById('eu-income').textContent, '21.001,00 €');
+        expect('E4 large goal doubled with euro grouping',
+            document.getElementById('eu-goal').textContent, '2.000.000 €');
+
+        const failed = checks.filter(function(c) { return c.indexOf('FAIL') === 0; }).length;
+        document.getElementById('dddp-test-results').textContent =
+            checks.join('\n') + '\n\n' +
+            (failed === 0 ? 'ALL ' + checks.length + ' CHECKS PASSED' : failed + ' CHECK(S) FAILED');
+    }
+</script>
+
+</body>
+</html>

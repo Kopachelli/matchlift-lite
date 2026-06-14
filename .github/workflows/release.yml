@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-zip:
+    name: Build distributable zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build matchlift.zip
+        run: |
+          mkdir -p build/matchlift
+          rsync -a --exclude-from=- ./ build/matchlift/ <<'EOF'
+          .git/
+          .github/
+          tests/
+          build/
+          node_modules/
+          vendor/
+          composer.json
+          composer.lock
+          phpcs.xml.dist
+          .gitignore
+          *.zip
+          EOF
+          cd build && zip -r ../matchlift.zip matchlift >/dev/null
+          cd .. && unzip -l matchlift.zip | tail -n 3
+
+      - name: Attach zip to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: matchlift.zip

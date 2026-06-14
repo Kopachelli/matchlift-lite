@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DDDP Frontend Test Harness</title>
+<style>
+    body { font-family: sans-serif; margin: 24px; max-width: 760px; }
+    section { border: 1px solid #ccc; padding: 12px; margin-bottom: 16px; }
+    h2 { font-size: 14px; margin-top: 0; color: #555; }
+    #dddp-test-results { background: #111; color: #0f0; padding: 12px; white-space: pre-wrap; }
+    .give-donor-details__total { font-weight: bold; }
+    button.amount { margin-right: 8px; }
+</style>
+<script>
+    // Config normally injected by wp_localize_script
+    window.MatchLiftConfig = {
+        debugMode: true,
+        pluginEnabled: true,
+        thousandsSep: ',',
+        decimalSep: '.'
+    };
+</script>
+</head>
+<body>
+
+<h1>DDDP Frontend Test Harness</h1>
+
+<!-- ===== 1. Wrapped progress bar (must double total + goal, not count) ===== -->
+<section>
+<h2>1. Progress bar inside scope (2x) — total/goal must double, count must not</h2>
+<div class="matchlift-scope" style="display:contents" data-ml-multiplier="2" data-ml-currency="R" data-ml-form-id="19673">
+    <!-- Verbatim shape of give/src/MultiFormGoals/resources/views/progressbar.php -->
+    <div id="pb-wrapped" class="give-progress-bar-block">
+        <div part="goal" class="give-progress-bar-block__goal">
+            <div part="progress" class="give-progress-bar-block__progress">
+                <div part="progress-bar" class="give-progress-bar-block__progress-bar" style="width: 60%;"></div>
+            </div>
+        </div>
+        <div part="stats" class="give-progress-bar-block__stats">
+            <div part="stat-total" class="give-progress-bar-block__stat">
+                <div part="stat-total-value">R150,000</div>
+                <div part="stat-total-label">raised</div>
+            </div>
+            <div part="stat-count" class="give-progress-bar-block__stat">
+                <div part="stat-count-value">25</div>
+                <div part="stat-count-label">donations</div>
+            </div>
+            <div part="stat-goal" class="give-progress-bar-block__stat">
+                <div part="stat-goal-value">R250,000</div>
+                <div part="stat-goal-label">goal</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function() {
+            const container = document.getElementById('pb-wrapped');
+            const content = container.innerHTML;
+            const shadow = container.attachShadow({mode: 'open'});
+            shadow.innerHTML = content;
+        })();
+    </script>
+</div>
+</section>
+
+<!-- ===== 2. UNWRAPPED progress bar (negative control — must stay unchanged) ===== -->
+<section>
+<h2>2. Progress bar WITHOUT scope — must remain unchanged</h2>
+<div id="pb-control" class="give-progress-bar-block">
+    <div part="stats" class="give-progress-bar-block__stats">
+        <div part="stat-total" class="give-progress-bar-block__stat">
+            <div part="stat-total-value">R150,000</div>
+            <div part="stat-total-label">raised</div>
+        </div>
+        <div part="stat-goal" class="give-progress-bar-block__stat">
+            <div part="stat-goal-value">R250,000</div>
+            <div part="stat-goal-label">goal</div>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        const container = document.getElementById('pb-control');
+        const content = container.innerHTML;
+        const shadow = container.attachShadow({mode: 'open'});
+        shadow.innerHTML = content;
+    })();
+</script>
+</section>
+
+<!-- ===== 3. Donor wall inside scope (3x) with simulated Load More ===== -->
+<section>
+<h2>3. Donor wall inside scope (3x) — amounts triple exactly once, incl. Load More</h2>
+<div class="matchlift-scope" style="display:contents" data-ml-multiplier="3" data-ml-currency="R" data-ml-form-id="111">
+    <div class="give-wrap">
+        <div class="give-grid" id="donor-grid">
+            <div class="give-grid__item"><span class="give-donor-details__total">R500.00</span></div>
+            <div class="give-grid__item"><span class="give-donor-details__total">R1,250.50</span></div>
+            <div class="give-grid__item"><span class="give-donor-details__total">R0.00</span></div>
+        </div>
+        <button id="load-more" type="button">Load More (simulated AJAX)</button>
+    </div>
+</div>
+<script>
+    document.getElementById('load-more').addEventListener('click', function() {
+        document.getElementById('donor-grid').insertAdjacentHTML(
+            'beforeend',
+            '<div class="give-grid__item"><span class="give-donor-details__total">R250.00</span></div>'
+        );
+    });
+</script>
+</section>
+
+<!-- ===== 4. Goal shortcode inside scope (2x): human format must be skipped ===== -->
+<section>
+<h2>4. Goal shortcode in scope (2x) — "R1.5K" skipped, "R10,000" doubled</h2>
+<div class="matchlift-scope" style="display:contents" data-ml-multiplier="2" data-ml-currency="R" data-ml-form-id="222">
+    <div class="give-goal-progress">
+        <span class="income" id="goal-income">R1.5K</span> of
+        <span class="goal-text" id="goal-text">R10,000</span>
+    </div>
+</div>
+</section>
+
+<!-- ===== 5. Fake donation form (negative control — never touched) ===== -->
+<section>
+<h2>5. Donation form amounts — must remain unchanged</h2>
+<form id="fake-form" class="give-form">
+    <button type="button" class="amount" id="amt-1">R100</button>
+    <button type="button" class="amount" id="amt-2">R250</button>
+</form>
+</section>
+
+<!-- ===== 6. Count-format goal in scope (negative control — counts, not money) ===== -->
+<section>
+<h2>6. Goal in "donations" count format — counts must remain unchanged</h2>
+<div class="matchlift-scope" style="display:contents" data-ml-multiplier="2" data-ml-currency="R" data-ml-form-id="333">
+    <div class="give-goal-progress">
+        <span class="income" id="count-income">5</span> of
+        <span class="goal-text" id="count-goal">10</span> donations
+    </div>
+</div>
+</section>
+
+<h2>Results</h2>
+<pre id="dddp-test-results">running…</pre>
+
+<!-- The script under test -->
+<script src="../frontend/matchlift-frontend.js"></script>
+
+<script>
+    // Assertions run after load + observer debounce windows
+    window.addEventListener('load', function() {
+        // Click Load More 3x with gaps so the MutationObserver path is exercised
+        const lm = document.getElementById('load-more');
+        setTimeout(function() { lm.click(); }, 150);
+        setTimeout(function() { lm.click(); }, 300);
+        setTimeout(function() { lm.click(); }, 450);
+
+        setTimeout(runChecks, 900);
+    });
+
+    function shadowText(hostId, part) {
+        const host = document.getElementById(hostId);
+        if (!host || !host.shadowRoot) return '(no shadow root)';
+        const el = host.shadowRoot.querySelector('[part="' + part + '"]');
+        return el ? el.textContent : '(missing)';
+    }
+
+    function runChecks() {
+        const checks = [];
+        function expect(label, actual, expected) {
+            const pass = actual === expected;
+            checks.push((pass ? 'PASS' : 'FAIL') + '  ' + label +
+                '  | expected: ' + expected + '  got: ' + actual);
+            return pass;
+        }
+
+        // 1. Wrapped progress bar
+        expect('1a shadow total doubled', shadowText('pb-wrapped', 'stat-total-value'), 'R300,000');
+        expect('1b shadow goal doubled', shadowText('pb-wrapped', 'stat-goal-value'), 'R500,000');
+        expect('1c donation count untouched', shadowText('pb-wrapped', 'stat-count-value'), '25');
+
+        // 2. Unwrapped control
+        expect('2a control total unchanged', shadowText('pb-control', 'stat-total-value'), 'R150,000');
+        expect('2b control goal unchanged', shadowText('pb-control', 'stat-goal-value'), 'R250,000');
+
+        // 3. Donor wall (3x), incl. three Load More rounds — original decimal
+        // precision must be preserved
+        const donorVals = Array.prototype.map.call(
+            document.querySelectorAll('#donor-grid .give-donor-details__total'),
+            function(el) { return el.textContent; }
+        );
+        expect('3a donor #1 tripled once, decimals kept', donorVals[0], 'R1,500.00');
+        expect('3b donor #2 tripled once, decimals kept', donorVals[1], 'R3,751.50');
+        expect('3c zero amount untouched', donorVals[2], 'R0.00');
+        expect('3d three cards loaded later', String(donorVals.length), '6');
+        expect('3e late card #1 tripled once', donorVals[3], 'R750.00');
+        expect('3f late card #2 tripled once', donorVals[4], 'R750.00');
+        expect('3g late card #3 tripled once', donorVals[5], 'R750.00');
+
+        // 4. Goal shortcode
+        expect('4a human-format skipped', document.getElementById('goal-income').textContent, 'R1.5K');
+        expect('4b goal text doubled', document.getElementById('goal-text').textContent, 'R20,000');
+
+        // 5. Form negative control
+        expect('5a form amount untouched', document.getElementById('amt-1').textContent, 'R100');
+        expect('5b form amount untouched', document.getElementById('amt-2').textContent, 'R250');
+
+        // 6. Count-format goal negative control (no currency symbol)
+        expect('6a donation count untouched', document.getElementById('count-income').textContent, '5');
+        expect('6b donation goal count untouched', document.getElementById('count-goal').textContent, '10');
+
+        const failed = checks.filter(function(c) { return c.indexOf('FAIL') === 0; }).length;
+        document.getElementById('dddp-test-results').textContent =
+            checks.join('\n') + '\n\n' +
+            (failed === 0 ? 'ALL ' + checks.length + ' CHECKS PASSED' : failed + ' CHECK(S) FAILED');
+    }
+</script>
+
+</body>
+</html>
