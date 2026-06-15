@@ -69,8 +69,9 @@ That's a Pro feature. Lite applies one global multiplier to every enabled campai
 == Screenshots ==
 
 1. The MatchLift campaigns screen — switch matching on per campaign.
-2. Global settings — multiplier, currency, debug.
-3. A campaign progress bar showing the matched total.
+2. Global settings (multiplier, currency, debug) and the Pro upgrade.
+3. What your donors see — a campaign showing the matched total in real time.
+4. MatchLift Pro: per-campaign multiplier, schedule, sponsor, cap and recurring.
 
 == Changelog ==
 

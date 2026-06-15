@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchLift Banner</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .banner {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: linear-gradient(115deg, #0f5c40 0%, #1a7f5a 42%, #2bb178 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  /* faint light wash top-left for depth */
+  .banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 12% 18%, rgba(255,255,255,0.12), rgba(255,255,255,0) 48%);
+    pointer-events: none;
+  }
+
+  /* ---- Right-side faint progress-bar / match visual ---- */
+  .viz {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 46%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.6vh;
+    padding-right: 5%;
+    opacity: 0.9;
+    pointer-events: none;
+    /* fade so it sits behind the wordmark cleanly */
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 22%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 22%);
+  }
+  .track {
+    height: 5.2vh;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.14);
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10);
+  }
+  .fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.30);
+  }
+  /* the "matched" extension, brighter, sits past the donor portion */
+  .fill.matched {
+    background: linear-gradient(90deg, rgba(255,255,255,0.34), rgba(255,255,255,0.66));
+  }
+  .t1 .fill { width: 38%; }
+  .t2 .fill { width: 58%; }
+  .t3 .fill { width: 86%; }
+  /* divider tick showing donor gift vs doubled match on the long bar */
+  .t3 .tick {
+    position: absolute;
+    top: 14%; bottom: 14%;
+    left: 43%;
+    width: 2px;
+    background: rgba(15,92,64,0.55);
+    border-radius: 2px;
+  }
+
+  /* ---- Left content block ---- */
+  .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4.2vw;
+    padding-left: 6%;
+    max-width: 70%;
+  }
+
+  /* logo mark */
+  .logo {
+    flex: 0 0 auto;
+    width: 23vh;
+    height: 23vh;
+    filter: drop-shadow(0 1.2vh 2.4vh rgba(15,92,64,0.45));
+  }
+  .logo svg { width: 100%; height: 100%; display: block; }
+
+  .text { color: #ffffff; }
+  .wordmark {
+    font-size: 13.6vh;
+    line-height: 0.92;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0.4vh 1.4vh rgba(15,92,64,0.40);
+  }
+  .wordmark .lift { color: #eafaf2; }
+  .tagline {
+    margin-top: 2.4vh;
+    font-size: 4.8vh;
+    line-height: 1.18;
+    font-weight: 500;
+    color: rgba(255,255,255,0.95);
+    max-width: 14em;
+    text-shadow: 0 0.3vh 1vh rgba(15,92,64,0.35);
+  }
+  .descriptor {
+    margin-top: 2.8vh;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    font-size: 3.2vh;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #0f5c40;
+    background: rgba(255,255,255,0.92);
+    padding: 0.5em 1em;
+    border-radius: 99px;
+    box-shadow: 0 0.4vh 1.4vh rgba(15,92,64,0.30);
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+
+    <!-- right-side faint match/progress visual -->
+    <div class="viz" aria-hidden="true">
+      <div class="track t1"><div class="fill"></div></div>
+      <div class="track t3"><div class="fill matched"></div><div class="tick"></div></div>
+      <div class="track t2"><div class="fill"></div></div>
+    </div>
+
+    <div class="content">
+      <!-- logo mark: rising bars + matched-doubling + lift chevron -->
+      <div class="logo">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MatchLift logo">
+          <defs>
+            <linearGradient id="b-bar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#eafaf2"/>
+            </linearGradient>
+          </defs>
+          <rect x="34"  y="118" width="24" height="40" rx="7" fill="#ffffff" opacity="0.62"/>
+          <rect x="70"  y="92"  width="24" height="66" rx="7" fill="#ffffff" opacity="0.82"/>
+          <rect x="106" y="40"  width="24" height="58" rx="7" fill="url(#b-bar)"/>
+          <rect x="106" y="102" width="24" height="56" rx="7" fill="#ffffff" opacity="0.9"/>
+          <path d="M118 8 L150 52 L132 52 L132 64 L104 64 L104 52 L86 52 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <div class="text">
+        <div class="wordmark">Match<span class="lift">Lift</span></div>
+        <div class="tagline">Show donors the full impact of every match.</div>
+        <div class="descriptor">for GiveWP</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

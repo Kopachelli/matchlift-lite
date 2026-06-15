@@ -22,6 +22,8 @@ jobs:
           .git/
           .github/
           tests/
+          .wordpress-org/
+          TESTING.md
           build/
           node_modules/
           vendor/

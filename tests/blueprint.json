@@ -1,0 +1,24 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "give" },
+      "options": { "activate": false }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "url", "url": "https://github.com/Kopachelli/matchlift-lite/archive/refs/heads/main.zip" },
+      "options": { "activate": false }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; update_option('active_plugins', array('give/give.php','matchlift-lite-main/matchlift.php'));"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; $ok = defined('GIVE_VERSION') && defined('MATCHLIFT_VERSION') && class_exists('MatchLift_Renderer') && function_exists('matchlift') && (has_filter('do_shortcode_tag') !== false); if (!$ok) { throw new Exception('SMOKE_FAIL give='.(defined('GIVE_VERSION')?'y':'n').' ml='.(defined('MATCHLIFT_VERSION')?MATCHLIFT_VERSION:'NONE').' renderer='.(class_exists('MatchLift_Renderer')?'y':'n')); }"
+    }
+  ]
+}

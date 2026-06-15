@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchLift Icon</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a7f5a 0%, #2bb178 100%);
+    position: relative;
+  }
+  /* subtle vignette / depth so the mark pops at small sizes */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 22%, rgba(255,255,255,0.14), rgba(255,255,255,0) 55%);
+    pointer-events: none;
+  }
+  /* The mark is built on a 200x200 logical canvas, scaled to viewport */
+  .mark {
+    position: relative;
+    width: 64vmin;
+    height: 64vmin;
+  }
+  .mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* soft drop shadow for legibility on the gradient */
+    filter: drop-shadow(0 1.2vmin 2.4vmin rgba(15, 92, 64, 0.45));
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="mark">
+      <!--
+        Mark concept:
+        - Rising bars (the "lift") that step upward to the right.
+        - The "match doubling" motif: the third bar is split into a base
+          ("donor gift") plus a brighter doubled portion that pushes it
+          to twice the height of the second bar.
+        - A bold upward chevron / arrowhead crowns the tallest bar,
+          reading as the lift triangle even at favicon scale.
+      -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MatchLift">
+        <defs>
+          <!-- slightly translucent white for the "base gift" portion -->
+          <linearGradient id="g-bar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#eafaf2"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Rising bars: each step taller, evoking growth/lift -->
+        <!-- Bar 1 (smallest) -->
+        <rect x="34"  y="118" width="24" height="40" rx="7" fill="#ffffff" opacity="0.62"/>
+        <!-- Bar 2 (medium) -->
+        <rect x="70"  y="92"  width="24" height="66" rx="7" fill="#ffffff" opacity="0.82"/>
+
+        <!-- Bar 3: the MATCH. Base gift + doubled portion = 2x bar 2 -->
+        <!-- doubled (matched) top portion, bright -->
+        <rect x="106" y="40" width="24" height="58" rx="7" fill="url(#g-bar)"/>
+        <!-- base gift bottom portion, with a thin gap line to read as "doubling" -->
+        <rect x="106" y="102" width="24" height="56" rx="7" fill="#ffffff" opacity="0.9"/>
+
+        <!-- Upward chevron / lift triangle crowning the tallest (matched) bar -->
+        <path d="M118 8 L150 52 L132 52 L132 64 L104 64 L104 52 L86 52 Z"
+              fill="#ffffff"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
